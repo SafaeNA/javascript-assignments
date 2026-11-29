@@ -34,3 +34,15 @@ button{
      margin: 0;
      align-self: flex-center;
 }
+.item-btn {
+  margin-left: 5px;
+}
+
+li::marker {
+  color: black;
+}
+
+.purchased {
+  color: red;
+  text-decoration: line-through;
+}

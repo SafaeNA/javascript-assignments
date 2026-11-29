@@ -1,5 +1,3 @@
-//alert("JavaScript is connected!");
-
 //task1-- Array Manipulation Basics
 
 // Create an empty array called shoppingList.
@@ -76,6 +74,7 @@ let shoppingListId = document.getElementById("shoppingList");
 
 //function that adds items to the array
 //updates the displayed list dynamically when the button is clicked
+
 button.addEventListener("click", function () {
   // Store the input
   let wantedShoppingItem = input.value;
@@ -88,7 +87,54 @@ button.addEventListener("click", function () {
   // Add the newly created li to the existing ul
   console.log("is my new item printing?");
   shoppingListId.appendChild(newItem);
+
+  // Write another function that removes the last item
+
+  const removeBtn = document.createElement("button");
+  removeBtn.classList.add("remove-btn", "item-btn");
+  removeBtn.innerText = "Remove";
+
+  removeBtn.addEventListener("click", function () {
+    // Find the current last item
+    const lastItem = shoppingListId.lastElementChild;
+
+    // Remove the last item
+    lastItem.remove();
+
+    // Find the new last item after deletion
+    const newLastItem = shoppingListId.lastElementChild;
+
+    // Move the Remove button if another item exists
+    if (newLastItem) {
+      newLastItem.appendChild(removeBtn);
+    }
+  });
+
+  //Checks whether the remove button exists, if yes, delete it so we can delete only the last item
+  const previousRemoveBtn = document.querySelector(".remove-btn");
+
+  if (previousRemoveBtn) {
+    previousRemoveBtn.remove();
+  }
+
+  newItem.appendChild(removeBtn);
+
+  //display final list
+  const items = document.querySelectorAll("ul li");
+  //converts the NodeList into an array, extracts the shopping item text without the Remove button text, and removes unnecessary whitespace..
+  const shoppingList = Array.from(items).map((item) =>
+    item.firstChild.textContent.trim(),
+  );
+
+  console.log(shoppingList);
+
+  // Reset the input
+  input.value = "";
 });
 
-// Write another function that removes the last item
-//  and updates the displayed list when a “Remove Last Item” button is clicked.
+//using keydown event listner to add functionality to ENTER/return key
+input.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    button.click();
+  }
+});
