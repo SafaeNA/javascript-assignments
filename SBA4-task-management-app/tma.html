@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="stylesheet" href="tma.css">
+    <script src="tma.js" defer></script>
+    <title>My Task Manager</title>
+  
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- ================= HEADER ================= -->
+
+        <header class="header">
+            <h1>My Task Manager</h1>
+            <p>Organize your tasks and stay productive.</p>
+        </header>
+
+        <!-- ================= ADD TASK FORM ================= -->
+
+        <section class="add-task">
+
+            <h2>Add New Task</h2>
+
+            <form id="taskForm">
+
+                <!-- Task Name -->
+                <div class="form-group">
+                    <label for="taskName">Task Name</label>
+
+                    <input
+                        type="text"
+                        id="taskName"
+                        placeholder="Enter task name"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label for="taskCategory">Category</label>
+
+                        <select id="taskCategory" required>
+                            <option value="" disabled selected>
+                                Select category
+                            </option>
+                            <option value="Career">Career</option>
+                            <option value="School">Family</option>
+                            <option value="Personal">Personal</option>
+                    
+                        </select>
+                    </div>
+
+                    <!-- Deadline -->
+                    <div class="form-group">
+                        <label for="taskDeadline">Deadline</label>
+
+                        <input
+                            type="date"
+                            id="taskDeadline"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <!-- Status -->
+                <div class="form-group">
+                    <label for="taskStatus">Status</label>
+
+                    <select id="taskStatus">
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Overdue">Overdue</option>
+                        
+                    </select>
+                </div>
+
+                <!-- Add Task Button -->
+                <button type="submit" id="addTaskBtn">
+                    + Add Task
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- ================= TASK FILTERS ================= -->
+
+        <section class="task-section">
+
+            <h2>My Tasks</h2>
+
+            <div class="filters">
+
+                <!-- Filter by Category -->
+                <div class="form-group">
+                    <label for="filterCategory">
+                        Filter by Category
+                    </label>
+
+                    <select id="filterCategory">
+                        <option value="All">All Categories</option>
+                        <option value="School">School</option>
+                        <option value="Career">Career</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                    </select>
+                </div>
+
+                <!-- Filter by Status -->
+                <div class="form-group">
+                    <label for="filterStatus">
+                        Filter by Status
+                    </label>
+
+                    <select id="filterStatus">
+                        <option value="All">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Overdue">Overdue</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- ================= TASK TABLE ================= -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Task Name</th>
+                            <th>Category</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="taskList">
+
+                        <!-- JavaScript will dynamically add tasks here -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+   
+
+</body>
+</html>
