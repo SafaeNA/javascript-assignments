@@ -31,3 +31,22 @@ When a filter is selected, only display the tasks that match the selected catego
 5. Persisting Task Data with Local Storage
 Use local storage to save the current state of the task list so that tasks are restored when the page is refreshed.
 Ensure that task data (including name, category, deadline, and status) is stored and retrieved correctly.
+
+Reflection: Write a short reflection (100-200 words) included within the repository discussing:
+
+Challenges faced during the project.
+How you approached solving those challenges.
+What you would improve if given more time.
+
+
+==========================================================================
+During this project, I faced several challenges, especially with DOM manipulation, date comparison, and filtering. I initially struggled with dynamically creating table rows and cells and displaying the correct input values. I also had difficulty understanding how to store tasks in an array of objects and display only the tasks that matched the selected filters. Another challenge was understanding where to place functions and event listeners.
+
+I approached these challenges by breaking down the requirements into smaller tasks, using console.log() to debug, reviewing my notes, and testing each functionality separately. I also used AI assistance when I got stuck, especially with filtering and organizing my code into reusable functions.
+
+If given more time, I would improve my application by:
+- Making the task list persistent using localStorage.
+- Improving the styling and user experience.
+- Making my code more efficient and reusable.
+
+This project helped me identify the JavaScript concepts I need to practice more, especially arrays, functions, and DOM manipulation.
